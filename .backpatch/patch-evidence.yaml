@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 2.5.2.1-backpatch-00001
+baseline: v2.5.2+backpatch.baseline
+fixes:
+  - cve: CVE-2026-113602
+    upstream_fix_url: https://github.com/netplex/json-smart-v2/commit/e0b5afeb3bb4f5f969c233c60e9aeca0a6338d7e
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-113602
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-json-smart/commit/35b02f7
+    basis: adapted
+    artifacts:
+      - net.minidev:json-smart
+    note: New in this release; ported onto 2.5.2; fixed at 2.5.2.1-backpatch-00001 (backpatch-json-smart@35b02f7).
+tests:
+  commit: 35b02f72f2e546a7b89d9bb53a84693ddf57a808
+  command: mvn -B -T1 -Dossindex.skip=true -Dmaven.test.failure.ignore=true clean test
+  runtime: openjdk version 21 2023-09-19, Apache Maven 3.9.16
+  report: json-smart-2.5.2.1-backpatch-00001-tests.zip
+  report_sha256: 941683b3a78d457572b299e6979f73da73bd6934cd56d381ac0d1a4164b4fbcf
+  result: pass
+  note: 189 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 21 (Central's 2.5.2 jar names Build-Jdk-Spec 23, which this machine lacks; the release targets Java 8).
